@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chennai Street Food Guide | Local Culture & Authentic Flavors</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="hero">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h1>🌴 Chennai Food Guide</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#guide">Guide</a></li>
+                    <li><a href="#locations">Locations</a></li>
+                    <li><a href="#culture">Culture</a></li>
+                </ul>
+            </nav>
+            
+            <div class="hero-content">
+                <h2>Discover Chennai's Authentic Street Food Culture</h2>
+                <p>Your local guide to filter kaapi, bajji, sundal, and the real Chennai food experience</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToGuide()">Start Exploring</button>
+                    <button class="btn-secondary" onclick="showRandomTip()">Random Local Tip</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="guide" class="guide-section">
+        <div class="container">
+            <h2>Ask Your Local Guide</h2>
+            <p>Get authentic recommendations using Chennai slang and local knowledge</p>
+            
+            <div class="chat-interface">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <span class="avatar">🤖</span>
+                            <div class="text">
+                                <p>Vanakkam! Welcome to Chennai's food scene! Ask me about:</p>
+                                <ul>
+                                    <li>Filter kaapi spots in Mylapore</li>
+                                    <li>Best bajji near Marina Beach</li>
+                                    <li>Tiffin recommendations for breakfast</li>
+                                    <li>Evening sundal at Besant Nagar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-questions">
+                    <h4>Quick Questions:</h4>
+                    <div class="question-buttons">
+                        <button class="question-btn" onclick="askQuestion('Where can I get good coffee?')">Coffee spots?</button>
+                        <button class="question-btn" onclick="askQuestion('Snacks near Marina Beach')">Marina Beach snacks?</button>
+                        <button class="question-btn" onclick="askQuestion('Best breakfast places')">Breakfast tiffin?</button>
+                        <button class="question-btn" onclick="askQuestion('Evening food in Besant Nagar')">Besant Nagar evening?</button>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="userInput" placeholder="Ask about Chennai food culture..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="locations" class="locations-section">
+        <div class="container">
+            <h2>Food Hotspots</h2>
+            <div class="locations-grid">
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3>🏖️ Marina Beach</h3>
+                        <span class="location-vibe">Evening Crowd</span>
+                    </div>
+                    <div class="location-foods">
+                        <span class="food-tag">Sundal</span>
+                        <span class="food-tag">Ice Cream</span>
+                        <span class="food-tag">Murukku</span>
+                    </div>
+                    <p class="location-tip">💡 Best enjoyed while watching the waves at sunset</p>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3>🏖️ Besant Nagar</h3>
+                        <span class="location-vibe">Youth Hangout</span>
+                    </div>
+                    <div class="location-foods">
+                        <span class="food-tag">Bajji</span>
+                        <span class="food-tag">Vada</span>
+                        <span class="food-tag">Filter Kaapi</span>
+                    </div>
+                    <p class="location-tip">💡 Try the chili bajji - it's legendary here</p>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3>💻 Sholinganallur</h3>
+                        <span class="location-vibe">IT Hub</span>
+                    </div>
+                    <div class="location-foods">
+                        <span class="food-tag">Porotta</span>
+                        <span class="food-tag">Late-night Tea</span>
+                        <span class="food-tag">Salna</span>
+                    </div>
+                    <p class="location-tip">💡 Perfect for post-work hunger pangs</p>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3>🛕 Mylapore</h3>
+                        <span class="location-vibe">Traditional</span>
+                    </div>
+                    <div class="location-foods">
+                        <span class="food-tag">Filter Kaapi</span>
+                        <span class="food-tag">Temple Prasadam</span>
+                        <span class="food-tag">Authentic Tiffin</span>
+                    </div>
+                    <p class="location-tip">💡 Visit after morning prayers for the best kaapi</p>
+                </div>
+
+                <div class="location-card">
+                    <div class="location-header">
+                        <h3>🚂 Central Railway Station</h3>
+                        <span class="location-vibe">Transit Hub</span>
+                    </div>
+                    <div class="location-foods">
+                        <span class="food-tag">Railway Biriyani</span>
+                        <span class="food-tag">Masala Chai</span>
+                        <span class="food-tag">Samosa</span>
+                    </div>
+                    <p class="location-tip">💡 Famous for authentic railway biriyani and 24/7 chai stalls</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="culture" class="culture-section">
+        <div class="container">
+            <h2>Local Culture & Slang</h2>
+            <div class="culture-grid">
+                <div class="culture-card">
+                    <h3>🗣️ Essential Slang</h3>
+                    <div class="slang-list">
+                        <div class="slang-item">
+                            <span class="english">Coffee</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Filter Kaapi</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Tea Stall</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Tea Kadai</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Breakfast</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Tiffin</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Rickshaw</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Auto</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Spicy Fritters</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Bajji</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Chickpea Snack</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Sundal</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Layered Bread</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Porotta</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Brother/Sir</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Anna</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Curry Gravy</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Salna</span>
+                        </div>
+                        <div class="slang-item">
+                            <span class="english">Temple Food</span>
+                            <span class="arrow">→</span>
+                            <span class="tamil">Prasadam</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="culture-card">
+                    <h3>🕐 Cultural Habits</h3>
+                    <ul class="habits-list">
+                        <li>Evening snacks are more popular than lunch street food</li>
+                        <li>Filter coffee strength matters more than fancy preparations</li>
+                        <li>Tea kadais are social hubs for gossip and cricket talk</li>
+                        <li>Auto drivers are the best local food guides</li>
+                    </ul>
+                </div>
+
+                <div class="culture-card">
+                    <h3>🌦️ Seasonal Favorites</h3>
+                    <div class="seasonal-foods">
+                        <div class="season">
+                            <h4>Summer (Apr-Jun)</h4>
+                            <p>Jigarthanda, Ice Gola, Tender Coconut</p>
+                        </div>
+                        <div class="season">
+                            <h4>Monsoon (Oct-Nov)</h4>
+                            <p>Hot Bajji, Steaming Tea, Pakoras</p>
+                        </div>
+                        <div class="season">
+                            <h4>Margazhi (Dec-Jan)</h4>
+                            <p>Temple Prasadam, Pongal, Sweet Dishes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>🌴 Built with local love for Chennai's authentic food culture</p>
+            <p>Experience the real Chennai - one kaapi at a time!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
